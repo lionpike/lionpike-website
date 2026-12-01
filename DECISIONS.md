@@ -47,3 +47,28 @@ describe things neutrally.
 The workflow installs Node 22, runs the Astro build, and deploys dist/ to the Static Web App
 with Azure's own build step skipped. This keeps the Node version under our control and runs
 the same build locally and in CI.
+## D11 - 2026-12-01 - Pages lead with visuals and keep text short
+Selling an idea needs pictures, not blocks of text. Each section gets one visual and a line
+or two. Sales is a full part of the story alongside operations, planning, purchasing,
+finance, quality and the floor.
+
+## D12 - 2026-12-01 - Visuals are illustrative widgets with made-up numbers
+Dashboard visuals are drawn in code (src/components/Mock.astro) with invented figures and
+are labelled "Illustrative data". No real client data appears. Real screenshots from the
+synthetic demo dataset may replace them later (see D3).
+
+## D13 - 2026-12-01 - Label what is live and what is buildable
+The site separates "Running in production today" from "What we can build next". What exists
+today is a small part of what the platform can do, for example on the floor: downtime
+capture, WIP inventory and station assignment. Keeping the two clearly labelled protects
+credibility.
+
+## D14 - 2026-12-01 - Data statement
+The ERP connection is read-only and the ERP stays the source of truth. The platform keeps a
+copy of the data it needs, plus anything captured on the floor, on infrastructure managed by
+Lion Pike, so the site must not claim that no data is stored. Ownership and retention terms
+for stored and captured data are not stated on the site until they are decided.
+
+## D15 - 2026-12-01 - NDA and commercial terms stay out of the site
+The NDA is raised in the first conversation, not on the public pages. The Platform page
+replaces Solutions, and /solutions.html redirects to it (301).

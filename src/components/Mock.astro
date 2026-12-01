@@ -1,0 +1,232 @@
+---
+const { kind, label } = Astro.props;
+
+const heads = {
+  alerts: 'Today',
+  attainment: 'Hourly attainment',
+  sales: 'Sales overview',
+  supply: 'Weeks of supply',
+  coverage: 'Material cover',
+  variance: 'Usage vs expected',
+  control: 'Result trend',
+  floor: 'Line check',
+};
+const head = label ?? heads[kind];
+
+const att = {
+  vals: [98, 104, 91, 101, 96, 82, 99, 74],
+  labels: ['6a', '7a', '8a', '9a', '10a', '11a', '12p', '1p'],
+};
+const attBars = att.vals.map((v, i) => ({
+  x: 34 + i * 34,
+  y: 150 - v,
+  h: v,
+  label: att.labels[i],
+  fill: v >= 95 ? '#b8972a' : v >= 85 ? '#e8a030' : '#c97070',
+}));
+
+const alerts = [
+  ['red', 'Line 2 stopped', '22 min'],
+  ['amber', 'Material B cover below 7 days', 'Purchasing'],
+  ['amber', 'Order 10482 pricing check', 'Sales'],
+  ['amber', 'Weekly usage report waiting', 'Reports'],
+  ['green', 'Daily reports sent', '06:00'],
+];
+
+const sv = [62, 58, 66, 71, 69, 75, 80, 78, 84, 88, 86, 95];
+const pts = sv.map((v, i) => [24 + i * (280 / 11), 115 - (v - 50) * 1.7]);
+const line = pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+const last = pts[pts.length - 1];
+const area = '24,120 ' + line + ' ' + last[0].toFixed(1) + ',120';
+
+const hb = {
+  supply: {
+    unit: 'wk', scale: 30, thr: 2, thrLabel: '2 wk minimum',
+    items: [['SKU 1042', 6.5], ['SKU 2217', 4.2], ['SKU 1180', 2.8], ['SKU 3304', 1.6], ['SKU 2051', 5.1], ['SKU 1976', 0.9]],
+  },
+  coverage: {
+    unit: 'd', scale: 8, thr: 7, thrLabel: '7 day minimum',
+    items: [['Material A', 24], ['Material B', 6], ['Material C', 18], ['Material D', 12], ['Material E', 3], ['Material F', 15]],
+  },
+};
+const cfg = hb[kind];
+const rows = cfg
+  ? cfg.items.map(([n, v], i) => ({
+      n, v, y: 30 + i * 22, w: v * cfg.scale,
+      fill: v < cfg.thr ? '#c97070' : v < cfg.thr * 1.5 ? '#e8a030' : '#b8972a',
+    }))
+  : [];
+
+const vr = [['Material A', 100, 103], ['Material B', 80, 88], ['Material C', 60, 59], ['Material D', 40, 47], ['Material E', 30, 30]];
+const vrows = vr.map(([n, e, a], i) => {
+  const pct = ((a - e) / e) * 100;
+  return {
+    n, y: 22 + i * 28, ew: e * 1.6, aw: a * 1.6,
+    text: (pct > 0 ? '+' : '') + Math.round(pct) + '%',
+    fill: pct > 5 ? '#c97070' : pct > 2 ? '#e8a030' : '#7db87d',
+  };
+});
+
+const cy = [92, 86, 95, 88, 82, 97, 90, 84, 99, 91, 87, 94, 89, 100, 83, 92, 88, 40, 93, 90];
+const cpts = cy.map((y, i) => ({ x: 30 + i * 14.5, y, out: y < 50 || y > 130 }));
+const cline = cpts.map((p) => p.x + ',' + p.y).join(' ');
+---
+<div class="mock">
+  <div class="mock-head">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="mock-title">{head}</span>
+  </div>
+  <div class="mock-body">
+
+    {kind === 'attainment' && (
+      <svg viewBox="0 0 320 170" role="img" aria-label="Illustrative hourly attainment chart">
+        <line x1="30" y1="50" x2="312" y2="50" stroke="rgba(244,241,235,0.35)" stroke-dasharray="3 3" />
+        <text x="30" y="43" font-size="8" fill="rgba(244,241,235,0.5)">Target 100%</text>
+        {attBars.map((b) => (
+          <g>
+            <rect x={b.x} y={b.y} width="24" height={b.h} fill={b.fill} rx="1" />
+            <text x={b.x + 12} y="163" font-size="8" text-anchor="middle" fill="rgba(244,241,235,0.5)">{b.label}</text>
+          </g>
+        ))}
+      </svg>
+    )}
+
+    {kind === 'alerts' && (
+      <ul class="alerts">
+        {alerts.map((a) => (
+          <li>
+            <span class:list={['dot', a[0]]}></span>
+            <span class="txt">{a[1]}</span>
+            <span class="tag">{a[2]}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {kind === 'sales' && (
+      <div>
+        <div class="kpis">
+          <div><b>$1.24M</b><span>Month to date</span></div>
+          <div><b>+8%</b><span>vs last year</span></div>
+          <div><b>18%</b><span>Top customer</span></div>
+        </div>
+        <svg viewBox="0 0 320 130" role="img" aria-label="Illustrative sales trend">
+          <line x1="24" y1="120" x2="304" y2="120" stroke="rgba(244,241,235,0.2)" />
+          <polygon points={area} fill="rgba(184,151,42,0.15)" />
+          <polyline points={line} fill="none" stroke="#b8972a" stroke-width="2" />
+          <circle cx={last[0]} cy={last[1]} r="3.5" fill="#d4af4a" />
+        </svg>
+      </div>
+    )}
+
+    {cfg && (
+      <svg viewBox="0 0 320 170" role="img" aria-label="Illustrative bar chart">
+        <line x1={70 + cfg.thr * cfg.scale} y1="20" x2={70 + cfg.thr * cfg.scale} y2="165" stroke="rgba(244,241,235,0.4)" stroke-dasharray="3 3" />
+        <text x={70 + cfg.thr * cfg.scale} y="14" font-size="8" text-anchor="middle" fill="rgba(244,241,235,0.55)">{cfg.thrLabel}</text>
+        {rows.map((r) => (
+          <g>
+            <text x="10" y={r.y + 10} font-size="9" fill="rgba(244,241,235,0.7)">{r.n}</text>
+            <rect x="70" y={r.y} width={r.w} height="14" fill={r.fill} rx="1" />
+            <text x={70 + r.w + 6} y={r.y + 10} font-size="9" fill="rgba(244,241,235,0.8)">{r.v}{cfg.unit}</text>
+          </g>
+        ))}
+      </svg>
+    )}
+
+    {kind === 'variance' && (
+      <svg viewBox="0 0 320 180" role="img" aria-label="Illustrative usage versus expected chart">
+        {vrows.map((r) => (
+          <g>
+            <text x="10" y={r.y + 10} font-size="9" fill="rgba(244,241,235,0.7)">{r.n}</text>
+            <rect x="70" y={r.y} width={r.ew} height="6" fill="rgba(244,241,235,0.25)" />
+            <rect x="70" y={r.y + 8} width={r.aw} height="6" fill={r.fill} />
+            <text x="250" y={r.y + 12} font-size="10" fill={r.fill}>{r.text}</text>
+          </g>
+        ))}
+        <rect x="70" y="166" width="10" height="5" fill="rgba(244,241,235,0.25)" />
+        <text x="84" y="171" font-size="8" fill="rgba(244,241,235,0.55)">Expected</text>
+        <rect x="140" y="166" width="10" height="5" fill="#b8972a" />
+        <text x="154" y="171" font-size="8" fill="rgba(244,241,235,0.55)">Actual</text>
+      </svg>
+    )}
+
+    {kind === 'control' && (
+      <svg viewBox="0 0 320 170" role="img" aria-label="Illustrative control chart">
+        <line x1="26" y1="50" x2="312" y2="50" stroke="rgba(201,112,112,0.6)" stroke-dasharray="3 3" />
+        <line x1="26" y1="90" x2="312" y2="90" stroke="rgba(244,241,235,0.25)" />
+        <line x1="26" y1="130" x2="312" y2="130" stroke="rgba(201,112,112,0.6)" stroke-dasharray="3 3" />
+        <text x="2" y="48" font-size="7" fill="rgba(244,241,235,0.5)">UCL</text>
+        <text x="2" y="88" font-size="7" fill="rgba(244,241,235,0.5)">Mean</text>
+        <text x="2" y="128" font-size="7" fill="rgba(244,241,235,0.5)">LCL</text>
+        <polyline points={cline} fill="none" stroke="rgba(184,151,42,0.7)" stroke-width="1.5" />
+        {cpts.map((p) => (
+          <circle cx={p.x} cy={p.y} r={p.out ? 4 : 2.5} fill={p.out ? '#c97070' : '#d4af4a'} />
+        ))}
+      </svg>
+    )}
+
+    {kind === 'floor' && (
+      <div class="floor">
+        <div class="tiles">
+          <span class="tile"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8" /></svg></span>
+          <span class="tile"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 20h14M5 8h14M5 8l-2.5 6a2.5 2.5 0 005 0zM19 8l-2.5 6a2.5 2.5 0 005 0z" /></svg></span>
+          <span class="tile"><svg viewBox="0 0 24 24"><path d="M12 11a4 4 0 100-8 4 4 0 000 8zM4.5 21a7.5 7.5 0 0115 0" /></svg></span>
+        </div>
+        <div class="reading">
+          <span class="num">250.4</span><span class="unit">g</span>
+          <svg class="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#7db87d" /><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#0a0a0a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </div>
+        <div class="age"><span class="pulse"></span>0:42</div>
+      </div>
+    )}
+
+  </div>
+  <div class="mock-note">Illustrative data</div>
+</div>
+
+<style>
+.mock {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(184,151,42,0.25);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+.mock-head {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid rgba(184,151,42,0.2);
+}
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(244,241,235,0.15); display: block; }
+.mock-title { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: #b8972a; }
+.mock-body { padding: 0.9rem; }
+.mock-body svg { display: block; width: 100%; height: auto; }
+.mock-note { padding: 0 0.9rem 0.6rem; font-size: 0.62rem; color: rgba(244,241,235,0.3); text-align: right; letter-spacing: 0.05em; }
+
+.alerts { list-style: none; margin: 0; padding: 0; }
+.alerts li { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(244,241,235,0.07); font-size: 0.85rem; }
+.alerts li:last-child { border-bottom: 0; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.dot.red { background: #c97070; }
+.dot.amber { background: #e8a030; }
+.dot.green { background: #7db87d; }
+.txt { flex: 1; color: rgba(244,241,235,0.9); }
+.tag { font-size: 0.68rem; color: rgba(244,241,235,0.45); letter-spacing: 0.05em; }
+
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.75rem; }
+.kpis div { border: 1px solid rgba(184,151,42,0.2); padding: 0.5rem 0.6rem; }
+.kpis b { display: block; font-size: 1.15rem; font-weight: 400; color: #f4f1eb; }
+.kpis span { font-size: 0.62rem; color: rgba(244,241,235,0.5); letter-spacing: 0.05em; }
+
+.floor { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 0.5rem 0 0.25rem; }
+.tiles { display: flex; gap: 0.75rem; }
+.tile { width: 64px; height: 64px; border: 1px solid rgba(184,151,42,0.5); background: rgba(184,151,42,0.08); padding: 14px; display: block; }
+.tile svg { width: 100%; height: 100%; fill: none; stroke: #b8972a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.reading { display: flex; align-items: center; gap: 0.6rem; }
+.num { font-size: 3rem; font-weight: 300; color: #f4f1eb; line-height: 1; }
+.unit { font-size: 1.2rem; color: rgba(244,241,235,0.6); }
+.ok { width: 38px; height: 38px; margin-left: 0.4rem; }
+.age { font-size: 0.8rem; color: rgba(244,241,235,0.5); display: flex; align-items: center; gap: 0.5rem; }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: #7db87d; display: inline-block; }
+</style>

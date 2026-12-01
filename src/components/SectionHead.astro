@@ -1,0 +1,15 @@
+---
+const { eyebrow, title, sub } = Astro.props;
+---
+<div class="head">
+  {eyebrow && <div class="eyebrow">{eyebrow}</div>}
+  <h2 set:html={title}></h2>
+  {sub && <p class="sub">{sub}</p>}
+</div>
+
+<style>
+.head { margin-bottom: 2.5rem; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 300; line-height: 1.2; margin: 0 0 0.75rem; max-width: 640px; }
+h2 :global(em) { color: #d4af4a; font-style: normal; }
+.sub { color: rgba(244,241,235,0.6); max-width: 520px; margin: 0; font-size: 0.95rem; line-height: 1.7; }
+</style>

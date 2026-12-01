@@ -1,4 +1,8 @@
 {
+  "routes": [
+    { "route": "/solutions.html", "redirect": "/platform.html", "statusCode": 301 },
+    { "route": "/solutions", "redirect": "/platform.html", "statusCode": 301 }
+  ],
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff"
   }

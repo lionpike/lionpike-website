@@ -1,0 +1,39 @@
+---
+const sources = ['Your ERP', 'Spreadsheets & databases', 'Shop-floor capture'];
+const outputs = ['Scheduled reports', 'Live dashboards', 'Wallboards', 'Alerts'];
+---
+<div class="flow">
+  <ul class="col">{sources.map((s) => <li>{s}</li>)}</ul>
+  <svg class="arrow" viewBox="0 0 60 20" aria-hidden="true"><path d="M2 10h50M44 4l8 6-8 6" fill="none" stroke="#b8972a" stroke-width="1.5" /></svg>
+  <div class="hub"><span>LP</span><small>Lion Pike</small></div>
+  <svg class="arrow" viewBox="0 0 60 20" aria-hidden="true"><path d="M2 10h50M44 4l8 6-8 6" fill="none" stroke="#b8972a" stroke-width="1.5" /></svg>
+  <ul class="col">{outputs.map((s) => <li>{s}</li>)}</ul>
+</div>
+<p class="note">Read-only connection to your ERP. Your ERP stays the source of truth.</p>
+
+<style>
+.flow { display: grid; grid-template-columns: 1fr 60px auto 60px 1fr; align-items: center; gap: 0.5rem; }
+.col { list-style: none; margin: 0; padding: 0; }
+.col li {
+  border: 1px solid rgba(184,151,42,0.3);
+  background: rgba(255,255,255,0.03);
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: rgba(244,241,235,0.85);
+}
+.arrow { width: 100%; height: 20px; }
+.hub {
+  width: 96px; height: 96px; border-radius: 50%;
+  border: 1px solid #b8972a; background: rgba(184,151,42,0.1);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.hub span { font-size: 1.6rem; font-weight: 300; color: #d4af4a; line-height: 1; }
+.hub small { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(244,241,235,0.6); margin-top: 0.3rem; }
+.note { margin: 1.5rem 0 0; font-size: 0.8rem; color: rgba(244,241,235,0.45); }
+@media (max-width: 700px) {
+  .flow { grid-template-columns: 1fr; justify-items: center; }
+  .col { width: 100%; }
+  .arrow { width: 40px; transform: rotate(90deg); }
+}
+</style>

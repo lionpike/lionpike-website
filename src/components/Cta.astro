@@ -1,0 +1,20 @@
+---
+const { href, variant = 'primary' } = Astro.props;
+---
+<a href={href} class:list={['cta', variant]}><slot /></a>
+
+<style>
+.cta {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.primary { background: #b8972a; color: #0a0a0a; border: 1px solid #b8972a; font-weight: 600; }
+.primary:hover { background: #d4af4a; border-color: #d4af4a; }
+.ghost { border: 1px solid rgba(184,151,42,0.6); color: #b8972a; }
+.ghost:hover { background: rgba(184,151,42,0.1); color: #d4af4a; }
+</style>

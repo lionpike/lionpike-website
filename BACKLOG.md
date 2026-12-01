@@ -3,7 +3,7 @@
 ## Roadmap
 1. DONE 2026-12-01: Astro rebuild of the four existing pages with shared layouts. Same look
    as today. The deploy workflow gained a build step.
-2. Content refresh: new home page, a Platform page organised by who uses it, a How it works
+2. IN PROGRESS (home and Platform pages first, then How it works, About and security): content refresh: new home page, a Platform page organised by who uses it, a How it works
    page, a refreshed About page, accurate ERP wording (D8), and a short security section
    listing only verifiable facts.
 3. Use cases: short, general, anonymous (problem, what was built, result).

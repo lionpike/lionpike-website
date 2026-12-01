@@ -3,10 +3,11 @@
 Last verified: 2026-12-01
 
 ## Pages
-Source pages are Astro files in src/pages (index, about, solutions, contact) using the shared
+Source pages are Astro files in src/pages (index, platform, about, contact) using the shared
 layout src/layouts/Base.astro. Files in public/ are copied as-is: styles.css, logo.svg,
 staticwebapp.config.json, maintenance.html. The built site goes to dist/ (not committed).
 maintenance.html is a holding page used only when maintenance mode is on.
+Visual building blocks are in src/components (Mock.astro draws the illustrative dashboard widgets with made-up numbers; RolePicker, Flow, Iceberg, Cta, SectionHead). Role content is in src/data/roles.js. /solutions.html redirects to /platform.html (rule in public/staticwebapp.config.json).
 Google Analytics tag G-B6CK35S1XB is in the shared layout.
 
 ## Hosting

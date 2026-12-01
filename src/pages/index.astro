@@ -1,5 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import Mock from '../components/Mock.astro';
+import Cta from '../components/Cta.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Flow from '../components/Flow.astro';
+import RolePicker from '../components/RolePicker.astro';
+import Iceberg from '../components/Iceberg.astro';
 const title = 'Manufacturing Data Analytics for ERP Systems | Lion Pike';
 const description = 'Lion Pike helps manufacturers unlock operational insights hidden in ERP and in-house systems \u2014 automated reporting and dashboards built by industry professionals.';
 ---
@@ -7,73 +13,58 @@ const description = 'Lion Pike helps manufacturers unlock operational insights h
 
   <main>
 
-    <div class="eyebrow">Manufacturing Data Analytics</div>
+    <section class="hero">
+      <div class="hero-text">
+        <div class="eyebrow">Manufacturing Data Analytics</div>
+        <h1>Your factory already generates the data.<br>We make it <em>work for you.</em></h1>
+        <p class="lede">Reports, dashboards and alerts built on your ERP, by people who have run the floor.</p>
+        <div class="cta-row">
+          <Cta href="/contact.html">Book a 15-minute call</Cta>
+          <Cta href="/platform.html" variant="ghost">See the platform</Cta>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <Mock kind="attainment" />
+        <div class="second"><Mock kind="alerts" /></div>
+      </div>
+    </section>
 
-    <h1>Your factory already generates the data.<br>We make it <em>work for you.</em></h1>
+    <section class="block">
+      <SectionHead eyebrow="How it works" title="Connect. Combine. <em>Deliver.</em>" />
+      <Flow />
+    </section>
 
-    <p class="description">
-      Lion Pike connects directly to your ERP and turns production, labour, purchasing, and sales data into
-      live dashboards and automated reports &mdash; delivered to the right people without anyone lifting a finger.
-      No BI team required. No rip and replace. Built by people who have spent two decades inside manufacturing operations.
-    </p>
+    <section class="block">
+      <SectionHead eyebrow="Who it is for" title="Built for the people who <em>run the plant.</em>" />
+      <RolePicker />
+    </section>
 
-    <p class="description" style="margin-top: -1.5rem; font-size: 0.9rem; color: rgba(244,241,235,0.5);">
-      ERP-agnostic by design. If your system exposes an API, we can connect to it.
-    </p>
+    <section class="block">
+      <SectionHead eyebrow="Beyond today" title="What is running today is <em>the start.</em>" sub="Everything below the waterline is what we can build for your operation." />
+      <Iceberg />
+    </section>
 
-    <div class="cta-group">
-      <a href="/contact.html" class="cta-primary">Book a 15-minute call</a>
-      <a href="/solutions.html" class="cta-primary">What we offer</a>
-      <span class="cta-secondary">or <a href="/about.html">about us</a></span>
-    </div>
+    <section class="block closing">
+      <h2>Tell us what you wish you could see.</h2>
+      <Cta href="/contact.html">Book a 15-minute call</Cta>
+    </section>
 
   </main>
 
 </Base>
 
 <style>
-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 5rem 0;
-}
-h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  max-width: 720px;
-  margin-bottom: 2rem;
-}
+main { flex: 1; padding: 3rem 0 4rem; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; padding: 2rem 0 4rem; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 300; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 1.25rem; }
 h1 em { color: #d4af4a; font-style: normal; }
-.description {
-  max-width: 520px;
-  color: rgba(244,241,235,0.7);
-  line-height: 1.8;
-  margin-bottom: 3rem;
+.lede { color: rgba(244,241,235,0.7); font-size: 1.05rem; line-height: 1.6; max-width: 420px; margin: 0 0 2rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+.second { margin: -1.25rem 0 0 2rem; }
+.block { padding: 3.5rem 0; border-top: 1px solid rgba(184,151,42,0.15); }
+.closing h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 300; margin: 0 0 1.5rem; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .second { margin: 1rem 0 0 0; }
 }
-.cta-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
-  margin-bottom: 3rem;
-}
-.cta-primary {
-  display: inline-block;
-  border: 1px solid rgba(184,151,42,0.6);
-  color: #b8972a;
-  padding: 0.6rem 1.5rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: background 0.2s, color 0.2s;
-}
-.cta-primary:hover { background: rgba(184,151,42,0.1); color: #d4af4a; }
-.cta-secondary { font-size: 0.9rem; color: rgba(244,241,235,0.6); }
-.cta-secondary a { color: #f4f1eb; text-decoration: none; }
-.cta-secondary a:hover { color: #d4af4a; }
 </style>

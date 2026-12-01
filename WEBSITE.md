@@ -67,3 +67,4 @@ Known limitation: the holding page is served with HTTP 200, not 503.
   (http://localhost:4321), or npm run build followed by npm run preview to check the real
   build (stop it with Ctrl+C). Page links end in .html (for example /about.html).
 - The contact form only works on the live www site (see Contact form).
+- Session shortcut: the command lpweb prints these docs, recent commits and uncommitted changes to the terminal. Its source is tools/lpweb.ps1. Set up on the main laptop 2026-12-01 (copied into the PowerShell profile). Still to do on the second machine: after cloning the repo, run the line  Add-Content $PROFILE '. "$HOME\lionpike-website\tools\lpweb.ps1"'  then open a new PowerShell window.

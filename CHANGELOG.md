@@ -13,3 +13,4 @@ Newest first.
 - Phase 2 started: new visual home page and Platform page (replaces Solutions, with a permanent redirect), role picker, illustrative dashboard widgets, and a running-today / can-build-next section. Contact form unchanged.
 - Home page polish: hero headline balanced, hero cards no longer overlap, role picker shows the bullets.
 - Iceberg section redrawn as an iceberg silhouette; the large faint LP watermark removed.
+- Added the lpweb session shortcut (tools/lpweb.ps1) and its setup notes.

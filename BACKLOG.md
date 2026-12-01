@@ -24,6 +24,7 @@
 - Decide whether this repo should be private. It is public, and WEBSITE.md and the function
   source list infrastructure names (resource group, Key Vault, mailbox).
 - Install Node.js LTS on the second machine.
+- Add the lpweb session shortcut on the second machine (steps in WEBSITE.md, Dev setup).
 
 ## Refinements (from the first review of the new pages)
 - Make the dashboard widgets follow the real page layouts, with made-up data and generic labels. Needs reference screenshots.

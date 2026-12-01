@@ -1,14 +1,5 @@
 {
-  "routes": [
-    {
-      "route": "/maintenance.html"
-    },
-    {
-      "route": "/*",
-      "rewrite": "/maintenance.html"
-    }
-  ],
   "globalHeaders": {
-    "Retry-After": "3600"
+    "X-Content-Type-Options": "nosniff"
   }
 }

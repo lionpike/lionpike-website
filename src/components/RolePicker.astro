@@ -14,6 +14,7 @@ import { roles } from '../data/roles.js';
       <div class="panel-text">
         <h3>{r.title}</h3>
         <p>{r.line}</p>
+        <ul class="blist">{r.bullets.map((b) => <li>{b}</li>)}</ul>
         <a href={'/platform.html#' + r.id}>More on the platform page &rarr;</a>
       </div>
     </div>
@@ -57,6 +58,9 @@ import { roles } from '../data/roles.js';
 .panel { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center; }
 .panel[hidden] { display: none; }
 h3 { font-size: 1.5rem; font-weight: 300; margin: 0 0 0.75rem; }
+.blist { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.blist li { padding: 0.3rem 0 0.3rem 1.25rem; position: relative; color: rgba(244,241,235,0.8); font-size: 0.9rem; }
+.blist li::before { content: ''; position: absolute; left: 0; top: 0.9rem; width: 0.55rem; height: 1px; background: #b8972a; }
 .panel-text p { color: rgba(244,241,235,0.75); line-height: 1.6; margin: 0 0 1.5rem; }
 .panel-text a { color: #b8972a; text-decoration: none; font-size: 0.85rem; }
 .panel-text a:hover { color: #d4af4a; }

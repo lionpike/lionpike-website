@@ -29,3 +29,7 @@
 - Make the dashboard widgets follow the real page layouts, with made-up data and generic labels. Needs reference screenshots.
 - Closing call-to-action section is plain.
 - Flow strip: add simple icons to the boxes.
+## Next session: widgets from real screens
+- Rebuild the Mock widgets to follow the layout of the real system pages (Operations home and alerts, Performance and downtime, Sales, Planning grid, Purchasing coverage, Finance materials, QC results, Floor check).
+- Source: screenshots supplied by the owner. Screenshots are reference only and are never committed to the repo.
+- Every widget uses invented data and generic labels: no client names, item or order numbers, people, plant or product names, or real figures. Review each widget for anything identifying before it goes live.

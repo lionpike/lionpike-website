@@ -27,7 +27,5 @@
 
 ## Refinements (from the first review of the new pages)
 - Make the dashboard widgets follow the real page layouts, with made-up data and generic labels. Needs reference screenshots.
-- Iceberg section: stronger visual (a real iceberg shape).
-- The large faint LP watermark shows as a pale block at the page edge: keep, shrink or remove.
 - Closing call-to-action section is plain.
 - Flow strip: add simple icons to the boxes.

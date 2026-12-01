@@ -9,36 +9,60 @@ const next = [
 ];
 ---
 <div class="berg">
-  <div class="tip">
-    <div class="label">Running in production today</div>
-    <ul>{today.map((t) => <li>{t}</li>)}</ul>
+  <div class="above">
+    <div class="tip">
+      <svg class="peak" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,30 10,20 22,23 38,8 50,0 60,11 70,5 84,18 92,21 100,30" fill="rgba(184,151,42,0.07)" />
+        <polyline points="0,30 10,20 22,23 38,8 50,0 60,11 70,5 84,18 92,21 100,30" fill="none" stroke="rgba(184,151,42,0.6)" stroke-width="1" vector-effect="non-scaling-stroke" />
+      </svg>
+      <div class="tip-body">
+        <div class="label">Running in production today</div>
+        <ul>{today.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
   </div>
+
   <svg class="wave" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 10 Q 25 0 50 10 T 100 10 T 150 10 T 200 10 T 250 10 T 300 10 T 350 10 T 400 10 T 450 10 T 500 10 T 550 10 T 600 10" fill="none" stroke="rgba(184,151,42,0.6)" stroke-width="1.5" />
   </svg>
-  <div class="deep">
-    <div class="label">What we can build next</div>
-    <ul>{next.map((t) => <li>{t}</li>)}</ul>
+
+  <div class="below">
+    <div class="deep-body">
+      <div class="label">What we can build next</div>
+      <ul>{next.map((t) => <li>{t}</li>)}</ul>
+    </div>
+    <svg class="keel" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,0 14,12 30,22 50,30 70,22 86,12 100,0" fill="rgba(50,80,120,0.16)" />
+      <polyline points="0,0 14,12 30,22 50,30 70,22 86,12 100,0" fill="none" stroke="rgba(184,151,42,0.35)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke" />
+    </svg>
   </div>
 </div>
 
 <style>
-.berg { max-width: 100%; }
-.tip {
-  width: 62%; margin: 0 auto;
+.above { display: flex; justify-content: center; }
+.tip { width: 62%; }
+.peak { display: block; width: 100%; height: 90px; }
+.tip-body {
   border: 1px solid rgba(184,151,42,0.6);
+  border-top: 0;
   background: rgba(184,151,42,0.07);
-  padding: 1.25rem 1.5rem;
+  padding: 1rem 1.5rem 1.25rem;
 }
-.deep {
+.wave { display: block; width: 100%; height: 20px; margin: 0; }
+.deep-body {
   border: 1px dashed rgba(184,151,42,0.35);
-  background: rgba(255,255,255,0.02);
-  padding: 2.25rem 2rem 2.5rem;
+  border-top: 0;
+  background: rgba(50,80,120,0.16);
+  padding: 2rem 2rem 1.5rem;
 }
+.keel { display: block; width: 100%; height: 110px; }
 .label { font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: #b8972a; margin-bottom: 1rem; }
 ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 li { font-size: 0.82rem; padding: 0.35rem 0.8rem; border: 1px solid rgba(184,151,42,0.4); color: rgba(244,241,235,0.9); }
-.deep li { border-color: rgba(244,241,235,0.2); color: rgba(244,241,235,0.6); }
-.wave { display: block; width: 100%; height: 20px; margin: 0.25rem 0; }
-@media (max-width: 700px) { .tip { width: 100%; } }
+.deep-body li { border-color: rgba(244,241,235,0.2); color: rgba(244,241,235,0.6); }
+@media (max-width: 700px) {
+  .tip { width: 100%; }
+  .peak { height: 60px; }
+  .keel { height: 70px; }
+}
 </style>

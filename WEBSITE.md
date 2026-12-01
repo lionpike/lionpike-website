@@ -55,7 +55,6 @@ To switch it off, restore the config to the version without the routes (see git 
 Known limitation: the holding page is served with HTTP 200, not 503.
 
 ## Open items
-- favicon.ico is referenced by the pages but does not exist in the repo.
 - Contact function: no length limits on fields, no email validation, no reCAPTCHA
   hostname/action check.
 - Mail sending permission: confirm the Graph app is restricted to one mailbox
@@ -67,3 +66,4 @@ Known limitation: the holding page is served with HTTP 200, not 503.
 
 ## Change log
 - 2026-12-01: maintenance mode removed; README and these notes added.
+- 2026-12-01: favicon now points at logo.svg on all pages.

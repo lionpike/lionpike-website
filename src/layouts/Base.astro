@@ -1,0 +1,61 @@
+---
+const { title, description } = Astro.props;
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about.html', label: 'About' },
+  { href: '/solutions.html', label: 'Solutions' },
+  { href: '/contact.html', label: 'Contact' },
+];
+const year = new Date().getFullYear();
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="stylesheet" href="/styles.css">
+
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-B6CK35S1XB"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-B6CK35S1XB");
+</script>
+</head>
+<body>
+
+<div class="top-bar"></div>
+<div class="bg-mark">LP</div>
+
+<div class="container">
+
+  <header>
+    <div class="header-inner">
+      <a href="/"><img src="/logo.svg" alt="Lion Pike" style="height: 44px; display: block;"></a>
+      <nav>
+        {nav.map((item, i) => (
+          <>
+            {i > 0 && <span style="color: rgba(244,241,235,0.2); margin: 0 0.75rem;">/</span>}
+            <a href={item.href}>{item.label}</a>
+          </>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer>
+    <div>&copy; {year} Lion Pike</div>
+    <div class="footer-tagline">Data that works as hard as you do.</div>
+  </footer>
+
+</div>
+<slot name="after" />
+</body>
+</html>

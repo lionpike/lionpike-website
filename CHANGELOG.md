@@ -1,0 +1,12 @@
+# Changelog
+
+Newest first.
+
+## 2026-12-01
+- Maintenance mode removed; the site is live again (commit 70bd62c). Contact form tested.
+- Added a nosniff response header.
+- Favicon now points at logo.svg on all pages (commit badd142).
+- Docs restructured: README, WEBSITE, DECISIONS, CHANGELOG, BACKLOG.
+- Node.js LTS installed on the main laptop.
+- Rebuilt on Astro with a shared layout (phase 1). Pages and URLs unchanged; the workflow
+  now builds the site and deploys dist.
